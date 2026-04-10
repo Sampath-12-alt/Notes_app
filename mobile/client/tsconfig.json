@@ -4,6 +4,9 @@
     "strict": true,
     "jsx": "react-native",
     "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "skipLibCheck": true,
     "baseUrl": ".",
     "paths": {
       "@/*": ["src/*"]

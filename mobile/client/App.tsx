@@ -1,7 +1,8 @@
 import { useContext, useEffect, useState } from "react";
+import { View } from "react-native";
 import { NavigationContainer } from "@react-navigation/native";
 import { StatusBar } from "expo-status-bar";
-import AppLoading from "expo-app-loading";
+import { ActivityIndicator } from "react-native-paper";
 
 import FormStack from "@/navigation/FormStack";
 import LoggedStack from "@/navigation/LoggedStack";
@@ -42,7 +43,11 @@ const Root = () => {
   }, [])
 
   if(isTryingLogin){
-    return <AppLoading/>;
+    return (
+      <View style={{ flex: 1, justifyContent: "center", alignItems: "center", backgroundColor: "#fcfcfc" }}>
+        <ActivityIndicator size="large" color="#e94560" />
+      </View>
+    );
   }
 
   return <Navigation />

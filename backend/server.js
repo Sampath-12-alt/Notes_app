@@ -16,7 +16,7 @@ const pool = new Pool({
   password: process.env.DB_PASSWORD || 'postgres',
   port: process.env.DB_PORT || 5432,
 });
-
+//This middleware extracts JWT from headers, verifies it, and stores decoded user data in req.user for further use.
 const JWT_SECRET = process.env.JWT_SECRET || 'supersecretjwtkey';
 
 const authenticateToken = (req, res, next) => {
@@ -88,7 +88,7 @@ app.post('/notes', authenticateToken, async (req, res) => {
   try {
     const { title, content } = req.body;
     const createdAt = new Date().getTime();
-    
+
     const result = await pool.query(
       'INSERT INTO notes (title, content, "userid", "createdat") VALUES ($1, $2, $3, $4) RETURNING *',
       [title, content, req.user.id, createdAt]

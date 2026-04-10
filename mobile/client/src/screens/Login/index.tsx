@@ -1,5 +1,5 @@
 import React, { useContext, useState } from "react";
-import { useForm } from "react-hook-form/";
+import { useForm } from "react-hook-form";
 import {
   View,
   Text,

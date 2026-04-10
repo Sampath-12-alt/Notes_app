@@ -1,5 +1,5 @@
 import React, { useContext, useState } from "react";
-import { useForm } from "react-hook-form/";
+import { useForm } from "react-hook-form";
 import {
   View,
   Text,
@@ -135,7 +135,7 @@ const SignUp = ({ navigation }: Props) => {
             keyboardType: "email-address",
           }}
           rules={{
-            validate: (value) => value === email || "Email does not match",
+            validate: (value: string) => value === email || "Email does not match",
           }}
         />
 
@@ -165,7 +165,7 @@ const SignUp = ({ navigation }: Props) => {
             secureTextEntry: true,
           }}
           rules={{
-            validate: (value) => value === password || "Password does not match",
+            validate: (value: string) => value === password || "Password does not match",
           }}
         />
 
